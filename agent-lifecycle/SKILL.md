@@ -1,6 +1,6 @@
 ---
 name: agent-lifecycle
-description: Build a complete full-stack application (frontend, backend, database, auth, tests, deployment, docs) through a strict, approval-gated, one-stage-at-a-time pipeline - Plan, Code, Test, Deployment, Documentation, Final Gate, Handover, Cleanup. Use this skill whenever the user wants to build, ship, or productionize a whole app or product end to end, mentions "lifecycle", "stages", "plan then code then test", "approval gates", "production ready", or wants an agent to take a project from idea to deployment with security, testing, and traceability. Also use it to resume a project that was already started under this pipeline.
+description: Use when: shipping a whole app through the gated 1-8 lifecycle ("start a lifecycle for X", "resume stage N", "lifecycle", "approval gates", "production ready") or resuming an in-flight pipeline - plan, code, test, deploy, document, final gate, handover, cleanup. Do not use for: quick edits, debugging, reviews, or one-shot tasks; /dev routes full-pipeline work here. Gates are mandatory; attest approvals are not human verification.
 ---
 
 # Agent Lifecycle
@@ -24,7 +24,7 @@ Completion is evidence, not a claim: required action + required artifact + requi
 | 3 | Test | `references/stage-3-test.md` | Evidence-backed validation report, defect fixes |
 | 4 | Deployment | `references/stage-4-deployment.md` | Audit, hardening, release artifacts, release status |
 | 5 | Documentation | `references/stage-5-documentation.md` | `PRODUCTION.md` and only the docs the architecture needs |
-| 6 | Final gate | `references/stage-6-8-release.md` | Cross-stage audit |
+| 6 | Final production gate | `references/stage-6-8-release.md` | Cross-stage audit |
 | 7 | Handover | `references/stage-6-8-release.md` | Frozen, exportable project |
 | 8 | Cleanup | `references/stage-6-8-release.md` | Verified removal of temporary artifacts only |
 
@@ -45,14 +45,11 @@ Scope boundaries, to remove overlap between stages:
 
 All non-product artifacts (plans, approvals, state, evidence, logs, reports, screenshots) live in one folder so the product tree stays clean. Product source, source-controlled tests, migrations, runtime config, infrastructure and user-facing docs stay in their normal places.
 
-| Environment | Root |
-|---|---|
-| VS Code | `.vscode/agent-lifecycle/` |
-| Cursor | `.cursor/agent-lifecycle/` (never inside `.cursor/rules/`) |
-| Antigravity | its native Artifact directory |
-| Other / chat sandbox | a documented project metadata folder + `agent-lifecycle/`; if none is documented, ask the user. Do not invent a hidden folder |
+- **Default:** `.dev/lifecycle/agent-lifecycle/` (gitignored with `.dev/`, one line in the project `.gitignore`).
+- **Override:** pass `--root <path>` to every `lifecycle_state.py` call, or set `AGENT_LIFECYCLE_ROOT` in the environment; documented in README.
+- **Already using an IDE-specific root** (`.vscode/agent-lifecycle/`, `.cursor/agent-lifecycle/`, Antigravity's native artifact directory)? Keep it — move it under `.dev/lifecycle/` only with the user's consent; state files are never rewritten silently.
 
-Keep it out of version control unless the user wants a shareable handover record.
+Keep the root out of version control unless the user wants a shareable handover record.
 
 ## Gate protocol
 
@@ -77,6 +74,10 @@ Label claims as OBSERVED, VERIFIED, INFERRED, UNKNOWN or USER-PROVIDED. Never re
 
 Use an independent reviewer when a subagent tool exists: Stage 3 validation and the Stage 6 audit should be run by a fresh agent that did not write the code and is given only the blueprint, the code and the evidence. The agent that wrote the code is a poor judge of it.
 
+## Project worklog
+
+Keep `.dev/worklog.md` (inside the gitignored `.dev/` folder): a chronological, truthful journal of what the agent is doing and why - decisions with their reasons and rejected alternatives, commands run, files touched, open questions, next step. Append one line after every module and stage (`_shared/protocol.md` section 6). The user can open it at any time to understand the state of the work. It is temporary and local: make sure it is in `.gitignore` so it can never be pushed (if it was already committed, `git rm --cached` it). Approved artifacts and evidence still live in the artifact root; the worklog is the user-facing running commentary, and it follows the same honesty rules as evidence - never record a command as run when it was not.
+
 ## Change control
 
 If the user changes a requirement, decision or constraint after approval: stop downstream work, return to the earliest affected stage, revise and re-approve it, mark every affected downstream stage INVALIDATED (`invalidate`), then proceed serially again. Record the change in the requirement ledger; never silently delete a requirement, mark it MODIFIED, REMOVED or DEFERRED with a reason. Removing a feature means checking routes, schema, tests, env vars, workers, docs and deploy config before declaring it removed.
@@ -94,3 +95,8 @@ Scope is ambiguous, two approved requirements conflict, an action is destructive
 This pipeline raises the odds of a correct, secure build; it does not guarantee one. Security-critical code, secrets handling, production data and cost decisions deserve human review at the gates. Say so when relevant.
 
 For state-file fields and handoff templates, read `references/state-and-handoffs.md`.
+
+## Read next
+
+> 📖 `_shared/protocol.md` — response rules, artifact paths, preview rule, and this skill's
+> limits. Start at `dev/SKILL.md` for full project work. This skill also works standalone.

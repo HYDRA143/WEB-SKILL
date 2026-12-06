@@ -1,0 +1,6 @@
+# local-only state (never push)
+.dev/
+
+# python
+__pycache__/
+*.pyc

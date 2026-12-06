@@ -1,4 +1,4 @@
-# Stages 6-8 - Final gate, Handover, Cleanup
+# Stages 6-8 - Final production gate, Handover, Cleanup
 
 Each is its own gated stage. Do not combine them. Do not start Stage 7 or 8 work during Stage 6.
 

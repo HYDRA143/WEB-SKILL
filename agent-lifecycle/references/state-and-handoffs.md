@@ -41,4 +41,4 @@ Deployment -> Documentation: actual platform and architecture, runtime, env requ
 
 NEW, MODIFIED, REMOVED, REPLACED, DEFERRED, REJECTED, BUG FIX, SECURITY FIX, PERFORMANCE FIX, REFACTOR, CONFIG, DEPENDENCY, INFRASTRUCTURE. For each: what changed, why, who asked, what it affects, what becomes invalid, what must be re-verified.
 
-Impact examples: UI change -> re-check Plan, Code, Test, Docs. Schema change -> Plan through Docs plus recovery. Auth change -> Plan, Code, Security, Test, Deploy, Docs. Deployment config change -> Deployment, Final gate, Docs. Use the smallest verification scope that impact analysis justifies.
+Impact examples: UI change -> re-check Plan, Code, Test, Docs. Schema change -> Plan through Docs plus recovery. Auth change -> Plan, Code, Security, Test, Deploy, Docs. Deployment config change -> Deployment, Final production gate, Docs. Use the smallest verification scope that impact analysis justifies.

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "note": "AUTOMATED: structure/counts validated by evals/run_triggers.py. MANUAL: routing labels (precision/recall target >= 0.9) - see labels.csv format in that script.",
+  "skills": {
+    "agent-lifecycle": {
+      "triggers": [
+        {"id": "al-t1", "request": "Start a lifecycle for the payments service."},
+        {"id": "al-t2", "request": "Resume stage 3, the tests are green now."},
+        {"id": "al-t3", "request": "Ship this app end to end with approval gates and evidence."},
+        {"id": "al-t4", "request": "Take this project from idea to production-ready."},
+        {"id": "al-t5", "request": "Submit stage 2 evidence and wait for my approval."}
+      ],
+      "near_misses": [
+        {"id": "al-n1", "request": "Debug this error in the checkout flow."},
+        {"id": "al-n2", "request": "Review this diff before I merge."},
+        {"id": "al-n3", "request": "Just hotfix this typo in the README."},
+        {"id": "al-n4", "request": "Design the database schema first."},
+        {"id": "al-n5", "request": "Screenshot the login page."}
+      ]
+    },
+    "backend-design": {
+      "triggers": [
+        {"id": "bd-t1", "request": "Design the backend only - schema and API contracts."},
+        {"id": "bd-t2", "request": "Schema/API design for the orders domain."},
+        {"id": "bd-t3", "request": "How should this data model work with Postgres?"},
+        {"id": "bd-t4", "request": "Give me the authn/authz matrix for these endpoints."},
+        {"id": "bd-t5", "request": "What connection and pooling strategy fits this API?"}
+      ],
+      "near_misses": [
+        {"id": "bd-n1", "request": "Design frontend only, UI for the dashboard."},
+        {"id": "bd-n2", "request": "Implement the login form we agreed on."},
+        {"id": "bd-n3", "request": "Why is this endpoint returning 500?"},
+        {"id": "bd-n4", "request": "Pick the tech stack for us."},
+        {"id": "bd-n5", "request": "Review my pull request."}
+      ]
+    },
+    "browser-automation": {
+      "triggers": [
+        {"id": "ba-t1", "request": "Test this in the browser and give me screenshots."},
+        {"id": "ba-t2", "request": "Screenshot the pricing page at mobile width."},
+        {"id": "ba-t3", "request": "Write an E2E for the checkout flow."},
+        {"id": "ba-t4", "request": "Reproduce this UI bug in Chrome."},
+        {"id": "ba-t5", "request": "Mock the API and crawl the docs pages."}
+      ],
+      "near_misses": [
+        {"id": "ba-n1", "request": "Fix the backend bug behind the login."},
+        {"id": "ba-n2", "request": "Review the new test file."},
+        {"id": "ba-n3", "request": "Design the settings screen UI."},
+        {"id": "ba-n4", "request": "Why does CI fail on the unit tests?"},
+        {"id": "ba-n5", "request": "Audit the markup for accessibility issues."}
+      ]
+    },
+    "code-review": {
+      "triggers": [
+        {"id": "cr-t1", "request": "Review this diff."},
+        {"id": "cr-t2", "request": "Check my PR before I merge it."},
+        {"id": "cr-t3", "request": "Review src/auth/session.ts."},
+        {"id": "cr-t4", "request": "Independent review for stage 3."},
+        {"id": "cr-t5", "request": "Refactor this safely without changing behavior."}
+      ],
+      "near_misses": [
+        {"id": "cr-n1", "request": "Write the export feature from the plan."},
+        {"id": "cr-n2", "request": "Debug this failing test."},
+        {"id": "cr-n3", "request": "Take a screenshot of the result."},
+        {"id": "cr-n4", "request": "Design the system first."},
+        {"id": "cr-n5", "request": "Approve my changes for me."}
+      ]
+    },
+    "debugging": {
+      "triggers": [
+        {"id": "db-t1", "request": "Debug this error: TypeError on /dashboard."},
+        {"id": "db-t2", "request": "Why is the cart total wrong after applying a coupon?"},
+        {"id": "db-t3", "request": "Fix this failing test in auth."},
+        {"id": "db-t4", "request": "CI-only failure - works on my machine."},
+        {"id": "db-t5", "request": "Intermittent flake in the payments job, find the cause."}
+      ],
+      "near_misses": [
+        {"id": "db-n1", "request": "Design the schema for invoices."},
+        {"id": "db-n2", "request": "Review this diff."},
+        {"id": "db-n3", "request": "Build the new feature per the plan."},
+        {"id": "db-n4", "request": "Test the settings screen in the browser."},
+        {"id": "db-n5", "request": "Plan the next milestone."}
+      ]
+    },
+    "dev": {
+      "triggers": [
+        {"id": "dv-t1", "request": "/dev"},
+        {"id": "dv-t2", "request": "Plan and build a blog from scratch."},
+        {"id": "dv-t3", "request": "Continue the project - add CSV export to reports."},
+        {"id": "dv-t4", "request": "Map the existing repo and plan only my slice."},
+        {"id": "dv-t5", "request": "We need to build an internal tool - where do we start?"}
+      ],
+      "near_misses": [
+        {"id": "dv-n1", "request": "Review this one diff, nothing else."},
+        {"id": "dv-n2", "request": "Debug the production error logs."},
+        {"id": "dv-n3", "request": "Screenshot the homepage."},
+        {"id": "dv-n4", "request": "This one file's formatting is off."},
+        {"id": "dv-n5", "request": "Explain what this function does."}
+      ]
+    },
+    "frontend-development": {
+      "triggers": [
+        {"id": "fd-t1", "request": "Design frontend only for the settings area."},
+        {"id": "fd-t2", "request": "Build the UI for the onboarding screen."},
+        {"id": "fd-t3", "request": "Redesign this screen - it feels dated."},
+        {"id": "fd-t4", "request": "WCAG 2.2 AA audit of the signup form flow."},
+        {"id": "fd-t5", "request": "Responsive + dark-mode pass on the marketing page."}
+      ],
+      "near_misses": [
+        {"id": "fd-n1", "request": "Write the API contracts for these endpoints."},
+        {"id": "fd-n2", "request": "E2E the settings screen in the browser."},
+        {"id": "fd-n3", "request": "Review the backend pull request."},
+        {"id": "fd-n4", "request": "The server crashes on boot."},
+        {"id": "fd-n5", "request": "Which framework should we choose?"}
+      ]
+    },
+    "system-design": {
+      "triggers": [
+        {"id": "sd-t1", "request": "Design the system first, before any code."},
+        {"id": "sd-t2", "request": "Architecture for a multi-tenant reporting tool."},
+        {"id": "sd-t3", "request": "How should data flow across these tiers?"},
+        {"id": "sd-t4", "request": "Monolith or services for a team our size?"},
+        {"id": "sd-t5", "request": "Design review of the existing system."}
+      ],
+      "near_misses": [
+        {"id": "sd-n1", "request": "Implement the stack we already chose."},
+        {"id": "sd-n2", "request": "Write the SQL migrations."},
+        {"id": "sd-n3", "request": "Optimize this slow query."},
+        {"id": "sd-n4", "request": "Refactor the profile component."},
+        {"id": "sd-n5", "request": "Explain this stack trace."}
+      ]
+    }
+  }
+}
