@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 
 LOCAL_ONLY = (".dev",)          # never force-add these to git
 SHELLS = ("sh", "bash", "zsh", "dash", "ksh")
+MAX_SHELL_DEPTH = 8
 
 
 def now():
@@ -101,6 +102,18 @@ def first_cmd(seg):
     if i >= len(seg):
         return None, []
     return os.path.basename(seg[i]), seg[i + 1:]
+
+
+def shell_command(args):
+    """Return a shell's -c command string, if present."""
+    for i, arg in enumerate(args):
+        if arg == "--":
+            return None
+        if arg == "-c" or (
+            arg.startswith("-") and not arg.startswith("--") and "c" in arg[1:]
+        ):
+            return args[i + 1] if i + 1 < len(args) else None
+    return None
 
 
 def is_protected_path(p):
@@ -254,23 +267,32 @@ def check_segment(seg):
 
 
 def decide(cmd):
-    rule = check_whole(cmd)
-    if rule:
-        return rule
-    try:
-        pipelines = parse(cmd)
-    except ValueError:
-        return "parse-error"          # fail closed
-    for pipe in pipelines:
-        if len(pipe) > 1:
-            bases = [first_cmd(s)[0] for s in pipe if s]
-            bases = [b for b in bases if b]
-            if bases and bases[-1] in SHELLS:
-                return "pipe-to-shell"  # any multi-stage pipeline ending in a shell
-        for seg in pipe:
-            rule = check_segment(seg)
-            if rule:
-                return rule
+    pending = [(cmd, 0)]
+    while pending:
+        current, depth = pending.pop()
+        rule = check_whole(current)
+        if rule:
+            return rule
+        try:
+            pipelines = parse(current)
+        except ValueError:
+            return "parse-error"          # fail closed
+        for pipe in pipelines:
+            if len(pipe) > 1:
+                bases = [first_cmd(s)[0] for s in pipe if s]
+                bases = [b for b in bases if b]
+                if bases and bases[-1] in SHELLS:
+                    return "pipe-to-shell"  # any multi-stage pipeline ending in a shell
+            for seg in pipe:
+                rule = check_segment(seg)
+                if rule:
+                    return rule
+                shell, args = first_cmd(seg)
+                nested = shell_command(args) if shell in SHELLS else None
+                if nested is not None:
+                    if depth >= MAX_SHELL_DEPTH:
+                        return "nested-shell-depth"
+                    pending.append((nested, depth + 1))
     return None
 
 
