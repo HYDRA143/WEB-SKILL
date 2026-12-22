@@ -70,7 +70,7 @@ No placeholders, no speculative features, no future prediction anywhere in the l
 | Path | Holds |
 |---|---|
 | [`_shared/protocol.md`](_shared/protocol.md) | Cross-skill rules: footer pointer, when to ask questions, artifact paths, response style, preview rule, records |
-| [`tests/`](tests/) | `test_guard.py` (78 guard cases), `test_lifecycle.py` (T1-T6 + migration), `test_links.py` (L1) |
+| [`tests/`](tests/) | `test_guard.py` (81 guard cases), `test_lifecycle.py` (T1-T6 + migration), `test_links.py` (L1) |
 | [`evals/`](evals/) | `triggers.json` - 80 routing cases (8 skills x 5 triggers + 5 near-misses); `run_triggers.py` |
 | [`examples/`](examples/) | Three realistic transcripts: lightweight fix, existing-project slice, lifecycle gate |
 | [`scripts/verify.sh`](scripts/verify.sh) | Runs every automated check below |

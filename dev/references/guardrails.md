@@ -54,7 +54,7 @@ No `--no-verify`, no `core.hooksPath` changes, no package lifecycle scripts that
 - recursive or force `rm`, `rimraf`, `find -delete`, `shred`, `truncate`, `dd of=`, `mkfs`
 - SQL/data destruction: `DELETE FROM`, `DROP TABLE/DATABASE/SCHEMA/COLLECTION/INDEX`, `TRUNCATE`, `UPDATE ... SET` without `WHERE`, `FLUSHALL/FLUSHDB`
 - `kill` / `pkill` / `killall`
-- shell-pipe payloads: `curl|wget ... | sh`, `base64 -d | sh`, interpreter one-liners that delete files
+- shell-pipe payloads: `curl|wget ... | sh`, `base64 -d | sh`; commands passed through shell `-c` are checked recursively, as are known interpreter one-liners that delete files
 - git rewrites: `push --force*`, `reset --hard`, `clean` (unless dry-run), `checkout --`, `restore`, `git config`, `core.hooksPath`, `--no-verify`
 - `git add -f` targeting `.dev/` (includes `.dev/worklog.md`)
 - writes into `.git/` or `.env*`
