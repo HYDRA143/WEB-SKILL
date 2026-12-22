@@ -1,4 +1,4 @@
-# WEB-SKILL
+# WEB-SKILL - 1
 
 **Version 2.1.0.** A collection of agent skills for building, shipping and maintaining web software. Each folder is one self-contained skill: a `SKILL.md` (rules and workflow the agent follows) plus optional `references/` (progressive disclosure - read only when the stage needs it) and `scripts/` (small stdlib-only tools).
 
